@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Student Profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-lg">
+            <div class="card-header bg-gradient text-white text-center py-4">
+                <i class="fas fa-user-graduate fa-4x mb-3 opacity-75"></i>
+                <h3 class="mb-1">{{ student.first_name }} {{ student.last_name }}</h3>
+                <p class="mb-0">Student ID: {{ student.student_id }}</p>
+            </div>
+            <div class="card-body p-5">
+                <div class="row text-center text-lg-start">
+                    <div class="col-md-6 mb-4">
+                        <div class="card bg-light border-0 h-100">
+                            <div class="card-body">
+                                <h6 class="card-title text-muted mb-3"><i class="fas fa-graduation-cap me-2"></i>Academic Info</h6>
+                                <p class="mb-2"><strong>Grade:</strong> <span class="badge bg-success fs-5 px-3 py-2">{{ student.grade }}</span></p>
+                                <p class="mb-2"><strong>Department:</strong> {{ student.department }}</p>
+                                <p class="mb-0"><strong>Enrolled:</strong> {{ student.enrollment_date.strftime('%B %d, %Y') }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card bg-light border-0 h-100">
+                            <div class="card-body">
+                                <h6 class="card-title text-muted mb-3"><i class="fas fa-info-circle me-2"></i>Contact Info</h6>
+                                <p class="mb-2"><strong>Email:</strong> {{ student.email }}</p>
+                                <p class="mb-2"><strong>Phone:</strong> {{ student.phone or 'Not provided' }}</p>
+                                {% if student.address %}
+                                <p class="mb-0"><strong>Address:</strong> {{ student.address }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('student_dashboard') }}" class="btn btn-primary px-4">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
